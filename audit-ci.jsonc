@@ -4,23 +4,41 @@
   // Match previous `npm audit --audit-level=low` behavior.
   "low": true,
   "allowlist": [
-    // Dev-only. minimatch <11.0.1 (GHSA-g3hv-75wg-m249). The fix is 11.0.1+,
-    // and the tree still needs minimatch 3, 9, and 10 (eslint 9, glob 7/10).
-    // Not shipped in the extension.
-    {
-      "GHSA-g3hv-75wg-m249": {
-        "active": true,
-        "notes": "Dev-only via eslint, jest, and web-ext. No patched 3.x/9.x/10.x; 11.x would break those callers.",
-        "expiry": "2026-12-01"
-      }
-    },
-    // Dev-only. glob 9–14.0.1 (GHSA-3g3m-2fjr-6pw4). Jest uses glob 10.5.0, the
-    // newest 10.x, and the fix is glob >=14.0.2. Not shipped in the extension.
+    // Dev-only. glob 10.5.0 via test-exclude (ts-jest → babel-plugin-istanbul).
+    // Advisory range is >=9 <13.0.7, and 10.5.0 is the last 10.x. Not shipped.
     {
       "GHSA-3g3m-2fjr-6pw4": {
         "active": true,
-        "notes": "Dev-only via jest. Latest glob 10 is still vulnerable; 14.x is an incompatible major.",
-        "expiry": "2026-12-01"
+        "notes": "Dev-only via ts-jest. glob 10.5.0 has no patch; 13+ is an incompatible major for test-exclude.",
+        "expiry": "2027-03-01"
+      }
+    },
+    // Dev-only. glob 13.0.7 via jest 30.5. Advisory range is 13.0.5–14.0.5.
+    // 13.0.7 is the last 13.x, and jest does not accept glob 14. Not shipped.
+    {
+      "GHSA-qxr8-q827-836c": {
+        "active": true,
+        "notes": "Dev-only via jest. glob 13.0.7 is the newest 13.x and is still inside 13.0.5–14.0.5.",
+        "expiry": "2027-03-01"
+      }
+    },
+    // Dev-only. minimatch 9.0.9 (glob 10) and 10.2.6 (glob 13 and test-exclude).
+    // eslint's minimatch 11.0.9 is already patched. 3.x is outside this advisory.
+    // Not shipped.
+    {
+      "GHSA-g3hv-75wg-m249": {
+        "active": true,
+        "notes": "Dev-only via glob 10 and 13. No patched 9.x or 10.x; 11.x breaks those glob majors.",
+        "expiry": "2027-03-01"
+      }
+    },
+    // Dev-only. Same minimatch 9.0.9 and 10.2.6 installs (advisory covers <=11.0.7).
+    // Not shipped.
+    {
+      "GHSA-c859-jr93-m5j4": {
+        "active": true,
+        "notes": "Dev-only via glob 10 and 13. Same unpatched 9.x and 10.x installs as GHSA-g3hv-75wg-m249.",
+        "expiry": "2027-03-01"
       }
     }
   ]
