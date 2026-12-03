@@ -2,14 +2,14 @@
   "$schema": "./schema.json",
   "version": 1,
   "setting_exceptions": {
-    "useragent": ["godaddy.com"],
-    "device": ["godaddy.com", "telegraph.co.uk"],
-    "cpu": ["godaddy.com", "petco.com"],
-    "screen": ["petco.com"],
     "ads": ["reddit.com"],
-    "language": ["ikea.com"],
-    "worker": ["ianonymous3000.github.io", "github.com", "live.com"],
+    "cpu": ["godaddy.com", "petco.com"],
+    "device": ["godaddy.com", "telegraph.co.uk"],
     "gpu": ["bloxd.io", "crazygames.com", "miniblox.io", "orangetheory.com", "weather.com"],
-    "serviceWorker": ["startpage.com"]
+    "language": ["ikea.com"],
+    "screen": ["petco.com"],
+    "serviceWorker": ["startpage.com"],
+    "useragent": ["godaddy.com"],
+    "worker": ["github.com", "ianonymous3000.github.io", "live.com"]
   }
 }
