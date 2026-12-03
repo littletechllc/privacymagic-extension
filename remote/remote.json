@@ -9,6 +9,7 @@
     "ads": ["reddit.com"],
     "language": ["ikea.com"],
     "worker": ["ianonymous3000.github.io", "github.com", "live.com"],
-    "gpu": ["bloxd.io", "crazygames.com", "miniblox.io", "orangetheory.com", "weather.com"]
+    "gpu": ["bloxd.io", "crazygames.com", "miniblox.io", "orangetheory.com", "weather.com"],
+    "serviceWorker": ["startpage.com"]
   }
 }
