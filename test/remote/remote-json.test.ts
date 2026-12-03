@@ -10,6 +10,10 @@ import { isValidRemoteConfig, type RemoteConfig } from '@src/background/remote'
 
 const REMOTE_JSON_PATH = join(process.cwd(), 'remote', 'remote.json')
 
+const readRemoteConfig = (): RemoteConfig => {
+  return JSON.parse(readFileSync(REMOTE_JSON_PATH, 'utf8')) as RemoteConfig
+}
+
 const validMinimal = (): RemoteConfig => ({
   version: 1,
   setting_exceptions: { ads: ['example.com'] }
@@ -17,9 +21,18 @@ const validMinimal = (): RemoteConfig => ({
 
 describe('remote/remote.json', () => {
   it('passes isValidRemoteConfig (same checks as background fetch)', () => {
-    const raw = readFileSync(REMOTE_JSON_PATH, 'utf8')
-    const parsed = JSON.parse(raw) as RemoteConfig
-    expect(isValidRemoteConfig(parsed)).toBe(true)
+    expect(isValidRemoteConfig(readRemoteConfig())).toBe(true)
+  })
+
+  it('lists setting_exceptions keys in alphabetical order', () => {
+    const keys = Object.keys(readRemoteConfig().setting_exceptions)
+    expect(keys).toEqual([...keys].sort())
+  })
+
+  it('lists each setting\'s domains in alphabetical order', () => {
+    for (const [settingId, domains] of Object.entries(readRemoteConfig().setting_exceptions)) {
+      expect({ settingId, domains }).toEqual({ settingId, domains: [...(domains ?? [])].sort() })
+    }
   })
 })
 
