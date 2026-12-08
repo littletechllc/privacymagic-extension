@@ -3,44 +3,5 @@
   "$schema": "https://github.com/IBM/audit-ci/raw/main/docs/schema.json",
   // Match previous `npm audit --audit-level=low` behavior.
   "low": true,
-  "allowlist": [
-    // Dev-only. glob 13.0.7 via jest 30.5 and test-exclude 8.
-    // Advisory range is 13.0.5–14.0.5. 13.0.7 is the last 13.x, and neither
-    // consumer accepts glob 14. Not shipped.
-    {
-      "GHSA-qxr8-q827-836c": {
-        "active": true,
-        "notes": "Dev-only via jest and test-exclude. glob 13.0.7 is the newest 13.x and is still inside 13.0.5–14.0.5.",
-        "expiry": "2027-03-01"
-      }
-    },
-    // Dev-only. Same glob 13.0.7. Advisory range is <=14.0.5; the fix is glob
-    // 14.0.6+. Neither consumer accepts glob 14. Not shipped.
-    {
-      "GHSA-c6wh-w8c3-cv3g": {
-        "active": true,
-        "notes": "Dev-only via jest and test-exclude. Patched only in glob 14.0.6+, which neither accepts.",
-        "expiry": "2027-03-01"
-      }
-    },
-    // Dev-only. minimatch 10.2.6 via glob 13 and test-exclude 8.
-    // eslint and typescript-estree use minimatch 11.0.11, which is patched. 3.x is outside this advisory.
-    // Not shipped.
-    {
-      "GHSA-g3hv-75wg-m249": {
-        "active": true,
-        "notes": "Dev-only via glob 13 and test-exclude. No patched 10.x; 11.x breaks glob 13.",
-        "expiry": "2027-03-01"
-      }
-    },
-    // Dev-only. Same minimatch 10.2.6 (advisory covers <=11.0.7).
-    // Not shipped.
-    {
-      "GHSA-c859-jr93-m5j4": {
-        "active": true,
-        "notes": "Dev-only via glob 13 and test-exclude. Same unpatched 10.x install as GHSA-g3hv-75wg-m249.",
-        "expiry": "2027-03-01"
-      }
-    }
-  ]
+  "allowlist": []
 }
