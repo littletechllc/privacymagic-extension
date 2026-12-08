@@ -34,7 +34,8 @@
     "dev": "concurrently \"npm run copy:watch\" \"NODE_ENV=development node esbuild.config.js watch\" \"web-ext run -t chromium --source-dir dist --ignore-files _metadata _metadata/** privacymagic/**\"",
     "dev:edge": "concurrently \"npm run copy:watch\" \"NODE_ENV=development node esbuild.config.js watch\" \"web-ext run -t chromium --chromium-binary \\\"/Applications/Microsoft Edge.app/Contents/MacOS/Microsoft Edge\\\" --source-dir dist --ignore-files _metadata _metadata/** privacymagic/**\"",
     "dev:opera": "concurrently \"npm run copy:watch\" \"NODE_ENV=development node esbuild.config.js watch\" \"web-ext run -t chromium --chromium-binary \\\"/Applications/Opera.app/Contents/MacOS/Opera\\\" --source-dir dist --ignore-files _metadata _metadata/** privacymagic/**\"",
-    "dev:firefox": "concurrently \"npm run copy:firefox:watch\" \"NODE_ENV=development EXTENSION_TARGET=firefox node esbuild.config.js watch\" \"web-ext run -t firefox-desktop --source-dir dist-firefox --ignore-files _metadata _metadata/** privacymagic/**\""
+    "dev:firefox": "concurrently \"npm run copy:firefox:watch\" \"NODE_ENV=development EXTENSION_TARGET=firefox node esbuild.config.js watch\" \"web-ext run -t firefox-desktop --source-dir dist-firefox --ignore-files _metadata _metadata/** privacymagic/**\"",
+    "ship": "npx tsx tools/ship.ts"
   },
   "author": "Arthur Edelstein",
   "license": "GPL-3.0-or-later",
