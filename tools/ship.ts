@@ -28,11 +28,11 @@ if (requested) {
       return [Number(match[1]), Number(match[2]), Number(match[3])] as const
     })
     .sort((a, b) => a[0] - b[0] || a[1] - b[1] || a[2] - b[2])
-  const latest = versions.at(-1)
-  if (!latest) {
+  if (versions.length === 0) {
     console.error('No vX.Y.Z tags found')
     process.exit(1)
   }
+  const latest = versions[versions.length - 1]
   next = `v${latest[0]}.${latest[1]}.${latest[2] + 1}`
 }
 
