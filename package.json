@@ -57,13 +57,15 @@
     "tsx": "4.22.4",
     "typescript": "6.0.3",
     "typescript-eslint": "8.73.0",
-    "web-ext": "10.7.0"
+    "web-ext": "10.9.0"
   },
   "engines": {
     "node": "24.16.0"
   },
   "overrides": {
-    "shell-quote": "1.12.0",
+    "multimatch": {
+      "minimatch": "11.0.11"
+    },
     "test-exclude": {
       ".": "8.0.0",
       "minimatch": "11.0.11"
